@@ -21,21 +21,21 @@
   background:var(--img) var(--shift,0px) 0/var(--tile) 100% repeat-x;
   animation:cloud-drift var(--t) linear infinite;will-change:transform}
 @keyframes cloud-drift{from{transform:translate3d(calc(var(--tile) * -1),0,0)}to{transform:translate3d(0,0,0)}}
-.cloud.far {--img:url(../clouds/far.webp); --tile:2048px;--h:520px;--top:2%; --o:.55;--t:240s;--shift:300px}
-.cloud.mid {--img:url(../clouds/mid.webp); --tile:2304px;--h:600px;--top:6%; --o:.62;--t:170s;--shift:1500px}
-.cloud.near{--img:url(../clouds/near.webp);--tile:2560px;--h:560px;--top:44%;--o:.45;--t:120s;--shift:900px}
+.cloud.far {--img:url(../clouds/far.webp); --tile:2048px;--h:520px;--top:2%; --o:.55;--t:75s;--shift:300px}
+.cloud.mid {--img:url(../clouds/mid.webp); --tile:2304px;--h:600px;--top:6%; --o:.62;--t:48s;--shift:1500px}
+.cloud.near{--img:url(../clouds/near.webp);--tile:2560px;--h:560px;--top:44%;--o:.45;--t:30s;--shift:900px}
 
 @media (min-width:600px) and (max-width:1100px){
   .moon{left:86%;top:32%;width:124px;height:124px}
-  .cloud.far{--tile:1536px;--h:460px;--top:10%;--t:200s}
-  .cloud.mid{--tile:1792px;--h:520px;--top:16%;--t:150s;--shift:1000px}
-  .cloud.near{--tile:2048px;--h:480px;--top:46%;--t:110s}
+  .cloud.far{--tile:1536px;--h:460px;--top:10%;--t:95s}
+  .cloud.mid{--tile:1792px;--h:520px;--top:16%;--t:65s;--shift:1000px}
+  .cloud.near{--tile:2048px;--h:480px;--top:46%;--t:45s}
 }
 @media (max-width:599px){
   .moon{left:88%;top:29%;width:54px;height:54px;box-shadow:0 0 22px 6px rgba(245,220,138,.18)}
-  /* طبقتان فقط على الهاتف */
+  /* طبقتان فقط على الهاتف — سرعة أهدأ */
   .cloud.far{display:none}
-  .cloud.mid{--img:url(../clouds/mid-mobile.webp);--tile:900px;--h:260px;--top:17%;--o:.6;--t:110s;--shift:520px}
-  .cloud.near{--img:url(../clouds/near-mobile.webp);--tile:1024px;--h:280px;--top:46%;--o:.42;--t:85s;--shift:300px}
+  .cloud.mid{--img:url(../clouds/mid-mobile.webp);--tile:900px;--h:260px;--top:17%;--o:.6;--t:130s;--shift:520px}
+  .cloud.near{--img:url(../clouds/near-mobile.webp);--tile:1024px;--h:280px;--top:46%;--o:.42;--t:95s;--shift:300px}
 }
 @media (prefers-reduced-motion:reduce){.cloud{animation:none}}
