@@ -38,7 +38,9 @@
   function launch() {
     const side = Math.random() < .5;
     const x = side ? rand(W * .04, W * .24) : rand(W * .76, W * .96);
-    rockets.push({ x, y: H, target: rand(H * .1, H * .42), v: H * .7 });
+    // الجهة اليمنى أخفض حتى لا تغطي القمر
+    const target = side ? rand(H * .1, H * .42) : rand(H * .4, H * .52);
+    rockets.push({ x, y: H, target, v: H * .7 });
   }
 
   function line(ctx, x1, y1, x2, y2, color, width) {
