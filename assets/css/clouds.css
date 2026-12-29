@@ -18,8 +18,5 @@
 
 #clouds{position:absolute;inset:0;width:100%;height:100%;display:block}
 .moonlayer .cloud{display:none!important}
-.cloud-toggle{position:fixed;z-index:10;right:12px;bottom:max(8px,env(safe-area-inset-bottom));padding:10px 14px;min-height:44px;
-  border:1px solid rgba(245,220,138,.35);border-radius:999px;background:rgba(9,19,43,.85);color:#f5dc8a;font:600 12px system-ui,sans-serif;cursor:pointer}
-.cloud-toggle[hidden]{display:none}
 @media (min-width:600px) and (max-width:1100px){.moon{left:86%;top:32%;width:124px;height:124px}}
 @media (max-width:599px){.moon{left:88%;top:29%;width:54px;height:54px;box-shadow:0 0 22px 6px rgba(245,220,138,.18)}}

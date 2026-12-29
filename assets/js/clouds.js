@@ -6,8 +6,6 @@
   const DIR = 1; // 1 = لليمين (تخرج يميناً وتدخل يساراً)، -1 = العكس
   const BASE = new URL('../clouds/', document.currentScript.src).href;
   const params = new URLSearchParams(location.search);
-  const local = ['localhost', '127.0.0.1', ''].includes(location.hostname);
-  const force = local && params.get('motion') === '1';
   const debug = params.has('debug');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -46,7 +44,7 @@
   }));
   const ready = img => img.complete && img.naturalWidth > 0;
 
-  let W = 0, H = 0, cfg, mode, elapsed = 0, last = 0, raf = 0, manual = false, optIn = false, fps = 0;
+  let W = 0, H = 0, cfg, mode, elapsed = 0, last = 0, raf = 0, manual = false, fps = 0;
 
   function resize() {
     W = innerWidth; H = innerHeight;
@@ -129,28 +127,14 @@
     raf = requestAnimationFrame(frame);
   }
 
-  const allowed = () => !reduce.matches || force || optIn;
-
+  // الغيوم تعمل تلقائياً دائماً؛ يتوقف التحديث فقط عند إخفاء التبويب
   function start() {
     cancelAnimationFrame(raf); raf = 0;
     if (manual || document.hidden) return;
-    if (!allowed()) { draw(); return; }
     last = performance.now();
     raf = requestAnimationFrame(frame);
   }
 
-  // عند تقليل الحركة: المشهد ثابت، والزائر يختار تشغيلها بنفسه
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'cloud-toggle';
-  function syncButton() {
-    button.hidden = !reduce.matches || force;
-    button.textContent = optIn ? 'إيقاف حركة السماء' : 'تشغيل حركة السماء';
-  }
-  button.addEventListener('click', () => { optIn = !optIn; syncButton(); start(); });
-  document.body.append(button);
-
-  reduce.addEventListener('change', () => { optIn = false; syncButton(); start(); });
   document.addEventListener('visibilitychange', start);
   addEventListener('resize', resize);
   if (document.fonts) document.fonts.ready.then(draw);
@@ -158,9 +142,9 @@
   window.CloudFx = {
     renderAt(t) { manual = true; cancelAnimationFrame(raf); elapsed = t; draw(); },
     play() { manual = false; start(); },
-    state: () => ({ mode, elapsed, running: !!raf && allowed(), reducedMotion: reduce.matches })
+    state: () => ({ mode, elapsed, running: !!raf, reducedMotion: reduce.matches })
   };
 
-  console.info('[clouds] reducedMotion =', reduce.matches);
-  resize(); syncButton(); start();
+  console.info('[clouds] auto-start, reducedMotion =', reduce.matches);
+  resize(); start();
 })();
