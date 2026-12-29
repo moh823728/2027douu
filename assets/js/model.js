@@ -12,7 +12,19 @@ function loadScript(src, type) {
 }
 
 if (HAS_MODEL) {
+  // file:// يمنع تحميل الـ GLB — نعرض تنبيهاً واضحاً بدل فراغ صامت
+  if (location.protocol === 'file:') {
+    const note = document.createElement('div');
+    note.className = 'cta-note';
+    note.setAttribute('aria-live', 'polite');
+    note.textContent = 'شغّل OPEN-SITE.bat أو افتح http://localhost:8000 لعرض المجسم';
+    document.body.append(note);
+    note.style.transition = 'opacity .4s ease';
+    setTimeout(() => { note.style.opacity = '0'; setTimeout(() => note.remove(), 450); }, 6000);
+  }
   (async () => {
+    // file:// لن يعمل — لا فائدة من محاولة التحميل
+    if (location.protocol === 'file:') return;
     // فحص WebGL أولاً — model-viewer لا يعمل بدونها (أجهزة/متصفحات قديمة أو
     // تسريع عتاد معطّل)
     const gl = document.createElement('canvas').getContext('webgl2')
