@@ -26,7 +26,7 @@ if (HAS_MODEL) {
       const mv = document.createElement('model-viewer');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       Object.entries({
-        src: './assets/model.glb', alt: '2027 centerpiece',
+        src: './assets/model.glb', alt: 'مجسم 2027',
         'camera-controls': '', 'disable-zoom': '',
         'touch-action': 'pan-y',
         'shadow-intensity': '0.8', 'shadow-softness': '1', exposure: '0.9',

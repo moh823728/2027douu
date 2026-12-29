@@ -28,7 +28,7 @@
   function finish() {
     if (done) return; done = true;
     document.body.classList.add('is-2027');
-    document.querySelector('.finale').innerHTML = '<strong>Happy New Year 2027</strong><span lang="ar" dir="rtl">سنة سعيدة</span>';
+    document.querySelector('.finale').innerHTML = '<strong>سنة سعيدة 2027</strong><span>كل عام وأنت بخير</span>';
     dispatchEvent(new Event('newyear'));
   }
 

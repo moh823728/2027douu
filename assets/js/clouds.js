@@ -111,8 +111,8 @@
     ctx.setLineDash([6, 6]);
     for (const x of [2, W - 2]) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
     const y = H * (mode === 'phone' ? .57 : .62);
-    ctx.textAlign = 'left';  ctx.fillText(DIR > 0 ? 'ENTER ▶▶' : '◀◀ EXIT', 10, y);
-    ctx.textAlign = 'right'; ctx.fillText(DIR > 0 ? 'EXIT ▶▶' : '◀◀ ENTER', W - 10, y);
+    ctx.textAlign = 'left';  ctx.fillText(DIR > 0 ? 'دخول ▶▶' : '◀◀ خروج', 10, y);
+    ctx.textAlign = 'right'; ctx.fillText(DIR > 0 ? 'خروج ▶▶' : '◀◀ دخول', W - 10, y);
     ctx.textAlign = 'left';
     ctx.fillText(`${mode} | t=${elapsed.toFixed(1)}s | fps=${fps.toFixed(0)} | reduced=${reduce.matches}`, 10, H - 10);
     ctx.restore();
