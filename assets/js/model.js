@@ -13,6 +13,14 @@ function loadScript(src, type) {
 
 if (HAS_MODEL) {
   (async () => {
+    // فحص WebGL أولاً — model-viewer لا يعمل بدونها (أجهزة/متصفحات قديمة أو
+    // تسريع عتاد معطّل)
+    const gl = document.createElement('canvas').getContext('webgl2')
+            || document.createElement('canvas').getContext('webgl');
+    if (!gl) {
+      console.warn('[model] WebGL غير متوفر في هذا المتصفح — المجسم لن يظهر. فعّل تسريع الأجهزة.');
+      return;
+    }
     try {
       // model-viewer لا يضمّ مفكك meshopt — نوفّره محلياً (نسخة classic script
       // من three.js مع إزالة سطر export) قبل إنشاء العنصر
@@ -35,8 +43,14 @@ if (HAS_MODEL) {
       if (!reduce) mv.setAttribute('auto-rotate', '');
 
       const stage = document.querySelector('.stage');
-      mv.addEventListener('load', () => stage.classList.add('has-model'));
-      mv.addEventListener('error', () => mv.remove()); // fallback آمن: idle+mist يبقيان
+      mv.addEventListener('load', () => {
+        stage.classList.add('has-model');
+        console.info('[model] تم تحميل المجسم بنجاح');
+      });
+      mv.addEventListener('error', (e) => {
+        console.warn('[model] فشل تحميل المجسم:', e.detail || e);
+        mv.remove(); // fallback آمن: idle+mist يبقيان
+      });
       stage.append(mv);
     } catch (e) {
       console.info('[model] unavailable, placeholder stays.', e);
