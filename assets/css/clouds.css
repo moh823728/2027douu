@@ -1,0 +1,25 @@
+/* طبقات السماء. القمر وطبقات السماء. الغيوم يرسمها clouds.js */
+.sky-base,#stars,#demo-stars,.moonlayer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.sky-base{z-index:0;background:
+  radial-gradient(ellipse 45% 55% at 14% 22%,rgba(30,52,108,.75),transparent 70%),
+  radial-gradient(ellipse 50% 45% at 96% 74%,rgba(88,84,62,.35),transparent 70%),
+  linear-gradient(180deg,#050a18,#09132b 48%,#0e1a32 72%,#0c100f)}
+#stars,#demo-stars,.moonlayer{z-index:1}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.moonlayer{overflow:hidden}
+
+.moon{position:absolute;left:82%;top:21%;width:170px;height:170px;border-radius:50%;transform:translate(-50%,-50%);
+  background:
+    radial-gradient(circle at 34% 40%,rgba(150,126,70,.28) 0 9%,transparent 14%),
+    radial-gradient(circle at 63% 66%,rgba(150,126,70,.24) 0 12%,transparent 19%),
+    radial-gradient(circle at 70% 30%,rgba(150,126,70,.22) 0 5%,transparent 9%),
+    radial-gradient(circle at 38% 34%,#fffaea,#ecdfb4 52%,#b89c58 78%);
+  box-shadow:0 0 50px 14px rgba(245,220,138,.20),0 0 130px 50px rgba(245,220,138,.08)}
+
+#clouds{position:absolute;inset:0;width:100%;height:100%;display:block}
+.moonlayer .cloud{display:none!important}
+.cloud-toggle{position:fixed;z-index:10;right:12px;bottom:max(8px,env(safe-area-inset-bottom));padding:10px 14px;min-height:44px;
+  border:1px solid rgba(245,220,138,.35);border-radius:999px;background:rgba(9,19,43,.85);color:#f5dc8a;font:600 12px system-ui,sans-serif;cursor:pointer}
+.cloud-toggle[hidden]{display:none}
+@media (min-width:600px) and (max-width:1100px){.moon{left:86%;top:32%;width:124px;height:124px}}
+@media (max-width:599px){.moon{left:88%;top:29%;width:54px;height:54px;box-shadow:0 0 22px 6px rgba(245,220,138,.18)}}
