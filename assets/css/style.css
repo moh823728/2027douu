@@ -1,0 +1,379 @@
+/* ============================================================
+   2027 Countdown — «فخامة سينمائية حية» redesign
+   ============================================================ */
+
+:root {
+  --navy: #09132b;
+  --ink: #0c100f;
+  --gold: #d4af37;
+  --gold-light: #f5dc8a;
+  --ivory: #ece8dd;
+  --muted: #b9b6ad;
+  --hair: rgba(245, 220, 138, .18);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: "Manrope", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ---------- Fixed layers ---------- */
+
+.sky, #stars, #fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sky   { z-index: 0; overflow: hidden; }
+#stars { z-index: 1; }
+#fx    { z-index: 2; }
+
+/* ---------- Sky ---------- */
+
+.sky {
+  background: linear-gradient(180deg, #050a18 0%, #09132b 55%, #0e1a38 72%, #0c100f 100%);
+}
+.aurora {
+  position: absolute;
+  width: 90vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  will-change: transform;
+}
+.aurora.a {
+  left: -30vmax; top: -20vmax;
+  background: radial-gradient(closest-side, rgba(48, 82, 170, .38), transparent);
+  animation: breathe 22s ease-in-out infinite alternate;
+}
+.aurora.b {
+  right: -35vmax; bottom: -18vmax;
+  background: radial-gradient(closest-side, rgba(212, 175, 55, .17), transparent);
+  animation: breathe 31s ease-in-out -9s infinite alternate-reverse;
+}
+.horizon {
+  position: absolute;
+  left: -10%; right: -10%; top: 58%; height: 24vh;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(245, 220, 138, .16), rgba(212, 175, 55, .05) 45%, transparent 72%);
+  animation: horizon 12s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from { transform: translate3d(-3%, -2%, 0) scale(1); opacity: .7; }
+  to   { transform: translate3d(6%, 4%, 0) scale(1.14); opacity: 1; }
+}
+@keyframes horizon {
+  from { opacity: .6; transform: scaleX(.92); }
+  to   { opacity: 1; transform: scaleX(1.06); }
+}
+
+/* ---------- Page grid ---------- */
+
+.page {
+  position: relative;
+  z-index: 3;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(220px, 1fr) auto auto auto;
+  justify-items: center;
+  gap: clamp(12px, 2.4vh, 32px);
+  padding:
+    max(24px, env(safe-area-inset-top))
+    20px
+    max(24px, env(safe-area-inset-bottom));
+}
+
+/* ---------- Header ---------- */
+
+header { text-align: center; }
+
+h1 {
+  margin: 0;
+  text-align: center;
+  font: 600 clamp(96px, min(20vw, 17vh), 200px)/1 "Bodoni Moda", serif;
+  letter-spacing: .05em;
+  background: linear-gradient(105deg, #a67c1e 0%, #d4af37 25%, #fff6d5 45%, #f5dc8a 55%, #d4af37 75%, #a67c1e 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px rgba(212, 175, 55, .35));
+  animation: rise 1s var(--ease) 150ms backwards, sheen 9s ease-in-out 2s infinite;
+}
+@keyframes sheen {
+  0%, 100% { background-position: 100% 0; }
+  50%      { background-position: 0 0; }
+}
+
+header p {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: clamp(12px, 1.4vw, 20px);
+  letter-spacing: .14em;
+  color: var(--gold-light);
+  animation: rise .7s var(--ease) .4s backwards;
+}
+
+/* ---------- Stage: light pool, mist, idle beacon ---------- */
+
+.stage {
+  position: relative;
+  width: min(100%, 960px);
+  min-height: 0;
+  align-self: stretch;
+}
+
+.mist {
+  position: absolute;
+  inset: 40% -8% -6%;
+  background:
+    radial-gradient(40% 45% at 30% 70%, rgba(160, 180, 230, .10), transparent),
+    radial-gradient(45% 40% at 70% 75%, rgba(236, 232, 221, .08), transparent);
+  animation: mist 16s ease-in-out infinite alternate;
+}
+@keyframes mist {
+  from { transform: translateX(-4%); opacity: .6; }
+  to   { transform: translateX(4%); opacity: 1; }
+}
+
+.idle {
+  position: absolute;
+  left: 50%; bottom: 12%;
+  width: min(220px, 55%);
+  height: 72%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(255, 246, 213, .30), rgba(212, 175, 55, .08) 50%, transparent);
+  animation: idle 5s ease-in-out infinite alternate;
+}
+@keyframes idle {
+  from { opacity: .45; }
+  to   { opacity: .95; }
+}
+.stage.has-model .idle { display: none; }
+
+.floor {
+  position: absolute;
+  left: 50%; bottom: 4%;
+  width: min(560px, 92%);
+  height: 64px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(245, 220, 138, .55), rgba(212, 175, 55, .14) 45%, transparent);
+}
+.floor::before {
+  content: "";
+  position: absolute;
+  left: 18%; right: 18%; top: 50%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+
+.stage model-viewer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  --poster-color: transparent;
+}
+
+/* ---------- Countdown cards ---------- */
+
+.count {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.6vw, 24px);
+  width: min(100%, 920px);
+}
+
+.card {
+  --i: 0;
+  position: relative;
+  width: 100%;
+  height: clamp(100px, 13vh, 168px);
+  border-radius: 20px;
+  border: 1px solid var(--hair);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(160deg, rgba(236, 232, 221, .09), rgba(9, 19, 43, .42) 45%, rgba(12, 16, 15, .55));
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 213, .22),
+    inset 0 -18px 36px rgba(212, 175, 55, .08),
+    0 18px 40px rgba(0, 0, 0, .35);
+  animation: rise .7s var(--ease) calc(.6s + var(--i, 0) * 90ms) backwards;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--gold-light);
+  box-shadow: 0 0 24px rgba(245, 220, 138, .45);
+  opacity: 0;
+  pointer-events: none;
+}
+.card.pulse::after { animation: pulse 900ms ease-in-out; }
+@keyframes pulse { 40% { opacity: .85; } }
+
+.num {
+  display: block;
+  overflow: hidden;
+  font: 500 clamp(40px, min(9vw, 7vh), 84px)/1.15 "Bodoni Moda", serif;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.num > span { display: block; }
+.num > span.tick { animation: tick 420ms var(--ease); }
+@keyframes tick { from { opacity: 0; transform: translateY(40%); } }
+
+.label {
+  font-size: clamp(10px, 1vw, 14px);
+  font-weight: 600;
+  letter-spacing: .14em;
+  color: var(--gold-light);
+}
+
+/* ---------- Finale (New Year) ---------- */
+
+.finale:empty { display: none; }
+.finale {
+  text-align: center;
+  animation: rise .9s var(--ease);
+}
+.finale strong {
+  display: block;
+  font: 500 clamp(30px, 5vw, 64px)/1.2 "Bodoni Moda", serif;
+  color: var(--gold-light);
+}
+.finale span {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(18px, 2vw, 28px);
+}
+body.is-2027 .count { display: none; }
+
+/* ---------- CTA ---------- */
+
+.cta {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 340px);
+  height: 58px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--ink);
+  cursor: pointer;
+  font: 700 16px "Manrope", system-ui, sans-serif;
+  letter-spacing: .14em;
+  background: linear-gradient(180deg, #f8e7a6, var(--gold) 58%, #b48d2c);
+  box-shadow: inset 0 1px 0 var(--gold-pale, #fff6d5), 0 10px 34px rgba(212, 175, 55, .32);
+  transition: transform .25s var(--ease);
+  animation: rise .6s var(--ease) 1.1s backwards;
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 35%;
+  transform: translateX(-130%);
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .6), transparent);
+  animation: shine 7s ease-in-out 3s infinite;
+}
+@keyframes shine {
+  0%, 70%     { transform: translateX(-130%); }
+  90%, 100%   { transform: translateX(320%); }
+}
+.cta:active { transform: scale(.98); }
+.cta:focus-visible { outline: 2px solid #fff6d5; outline-offset: 4px; }
+@media (hover: hover) {
+  .cta:hover { transform: translateY(-2px); }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+
+/* transient CTA toast */
+.cta-note {
+  position: fixed;
+  left: 50%; bottom: max(32px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(9, 19, 43, .85);
+  border: 1px solid var(--hair);
+  color: var(--gold-light);
+  font-size: 14px;
+  letter-spacing: .08em;
+  z-index: 20;
+  animation: toast-in .5s var(--ease);
+  pointer-events: none;
+}
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 10px); } }
+
+/* ---------- Per-device sizing (references govern) ---------- */
+
+/* PC 1920x1080 */
+@media (min-width: 1101px) {
+  h1 { font-size: clamp(150px, 9.4vw, 200px); }
+  .card { height: 144px; }
+  .num { font-size: 76px; }
+  .cta { width: 300px; }
+}
+@media (min-width: 1401px) {
+  .card { height: 156px; }
+  .num { font-size: 80px; }
+}
+
+/* iPad 1024x1366 */
+@media (min-width: 601px) and (max-width: 1100px) {
+  h1 { font-size: clamp(150px, 19vw, 200px); }
+  .card { height: clamp(150px, 13vh, 180px); }
+  .num { font-size: clamp(60px, 8vw, 88px); }
+  .cta { width: min(100%, 380px); }
+}
+
+/* Phones: iPhone 390x844 / Android 412x915 */
+@media (max-width: 600px) {
+  .page { gap: 12px; padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: clamp(88px, 25vw, 110px); animation: rise 1s var(--ease) .15s backwards; }
+  header p { font-size: 12px; letter-spacing: .1em; }
+  .card {
+    height: clamp(96px, 13vh, 116px);
+    border-radius: 16px;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .num { font-size: clamp(34px, 11vw, 46px); }
+  .label { font-size: 10px; letter-spacing: .1em; }
+  .cta { width: 100%; height: 54px; }
+  .aurora.b, .mist { animation: none; }
+}
+
+/* short landscape phones */
+@media (max-height: 700px) and (max-width: 600px) {
+  .page { gap: 8px; }
+  h1 { font-size: clamp(56px, 17vw, 90px); }
+  .stage { min-height: 120px; }
+  .card { height: 84px; }
+  .num { font-size: clamp(28px, 9vw, 42px); }
+}
+
+/* ---------- Reduced motion & mobile perf ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
