@@ -111,12 +111,14 @@ if (SYNC && tuner) {
 const showControls = () => { controls.hidden = false; };
 const dur = () => { const d = audio.duration; return isFinite(d) && d > 0 ? d : (items.at(-1)?.time ?? 0) + 8; };
 
+let audioMissing = false; // song.mp3 غير موجود/تالف → وضع صامت + تنبيه
 async function play() {
-  if (silent) { since ??= performance.now(); $("gate").hidden = true; showControls(); return sync(); }
+  if (silent) { since ??= performance.now(); $("gate").hidden = true; showControls(); if (audioMissing) $("silent-note").hidden = false; return sync(); }
   try { await audio.play(); $("gate").hidden = true; showControls(); }
   catch (e) {
-    if (e.name === "NotAllowedError") $("gate").hidden = false;
-    else { useSilent(); return play(); }
+    // أي فشل تشغيل → أظهر زر المحاولة اليدوية (سياسات autoplay تختلف بين المتصفحات)
+    console.warn("[secret] audio.play() failed:", e.name, e.message);
+    $("gate").hidden = false;
   }
   sync();
 }
@@ -148,7 +150,7 @@ seekEl.addEventListener("change", () => {
 });
 
 $("start").onclick = play;
-audio.onerror = () => { useSilent(); sync(); };
+audio.onerror = () => { audioMissing = true; useSilent(); sync(); };
 audio.onplay = audio.onpause = audio.onended = audio.onseeked = sync;
 ["wheel", "touchmove"].forEach(n => addEventListener(n, () => userScrolledAt = Date.now(), { passive: true }));
 addEventListener("keydown", e => { if (/Arrow|Page|Home|End/.test(e.key)) userScrolledAt = Date.now(); });
