@@ -25,7 +25,7 @@
     const W = document.documentElement.clientWidth, H = innerHeight;
     const ew = Math.min(W * .88, 640, H * .72), eh = ew * .66;
     const ex = (W - ew) / 2, ey = Math.min(H * .60 - eh / 2, H - eh - 40);
-    const cw = Math.min(W - 32, 580), ch = Math.min(H - 80, cw * 1.42);
+    const cw = Math.min(W - 32, 720), ch = Math.min(H - 48, cw * 1.45);
     const cy = (H - ch) / 2;
     m = { H, ew, eh, ex, ey, cw, ch, cy };
     for (const k of ['ew', 'eh', 'ex', 'ey', 'cw', 'ch', 'cy']) document.documentElement.style.setProperty('--' + k, m[k] + 'px');

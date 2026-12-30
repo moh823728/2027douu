@@ -25,7 +25,6 @@ h1{font-size:min(12cqw,8.5cqh);line-height:1.35}
 .msg{font-size:min(5.8cqw,4cqh);line-height:1.9;max-width:24em;flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c29c38 transparent;padding-inline-end:6px}
 .msg::-webkit-scrollbar{width:6px}
 .msg::-webkit-scrollbar-thumb{background:#c29c38;border-radius:3px}
-.sign{font-size:min(4.6cqw,3cqh);color:#7d5f16;margin-top:1.6cqh;margin-bottom:5cqh}
 .rig{position:fixed;inset:0;opacity:0}
 .glow,.halo{pointer-events:none;border-radius:50%;opacity:0;z-index:0}
 .glow{left:calc(var(--ex) - var(--ew) * .3);top:calc(var(--ey) - var(--eh) * .5);width:calc(var(--ew) * 1.6);height:calc(var(--eh) * 2);
