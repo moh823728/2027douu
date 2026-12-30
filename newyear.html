@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سنة سعيدة 2027</title>
+<meta name="description" content="Happy New Year 2027 — Europe/Paris countdown celebration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="./assets/css/style.css">
+<link rel="stylesheet" href="./assets/css/clouds.css">
+</head>
+<body>
+  <div class="sky-base" aria-hidden="true"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="moonlayer" aria-hidden="true"><div class="moon"></div></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <main class="page">
+    <header>
+      <h1>2027</h1>
+      <p>سنة سعيدة — كل عام وأنت بخير</p>
+    </header>
+    <section class="stage" aria-label="منصة المجسم">
+      <div class="mist" aria-hidden="true"></div>
+      <div class="idle" aria-hidden="true"></div>
+      <div class="floor" aria-hidden="true"></div>
+    </section>
+    <div class="finale"><strong>سنة سعيدة 2027</strong><span>كل عام وأنت بخير</span></div>
+    <a class="cta" href="./index.html">العودة إلى العدّاد</a>
+  </main>
+  <script src="./assets/js/scene.js" defer></script>
+  <script src="./assets/js/model.js" defer></script>
+  <script src="./assets/js/clouds.js" defer></script>
+  <script>
+    // إطلاق الألعاب النارية فور فتح الصفحة (scene.js يستمع للحدث)
+    document.addEventListener('DOMContentLoaded', () => dispatchEvent(new Event('newyear')));
+  </script>
+</body>
+</html>

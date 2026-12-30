@@ -36,15 +36,7 @@
   document.addEventListener('DOMContentLoaded', update);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !done) update(); });
 
-  // زر Enter 2027: رسالة قصيرة عند الضغط
+  // زر Enter 2027: ينقل إلى صفحة التهنئة
   const cta = document.querySelector('.cta');
-  if (cta) cta.addEventListener('click', () => {
-    const note = document.createElement('div');
-    note.className = 'cta-note';
-    note.setAttribute('aria-live', 'polite');
-    note.textContent = 'كل عام وأنت بخير';
-    document.body.append(note);
-    note.style.transition = 'opacity .4s ease';
-    setTimeout(() => { note.style.opacity = '0'; setTimeout(() => note.remove(), 450); }, 1750);
-  });
+  if (cta) cta.addEventListener('click', () => { location.href = './newyear.html'; });
 })();
