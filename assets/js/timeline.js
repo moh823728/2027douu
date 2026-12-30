@@ -14,13 +14,13 @@ window.TIMELINE = [
   {"time": 64.44, "type": "lyric", "text": "مادروا لو راح عمري"},
   {"time": 67.9, "type": "lyric", "text": "برجع اعيدك صدف"},
   {"time": 71.28, "type": "lyric", "text": "اوعدك ببقى احبك حتى لو صبري خلص"},
-  {"time": 73.2, "type": "memory", "src": "./assets/memories/001.jpg", "caption": "ذكرانا الأولى"},
+  {"time": 73.2, "type": "memory", "src": "./assets/images/memory-1.webp", "caption": "ذكرانا الأولى"},
   {"time": 77.25, "type": "lyric", "text": "ولو بعادك كان موجع نقسمه نصٍ بنص"},
   {"time": 83.52, "type": "lyric", "text": "علم اللي ما يْعرفك ايش بوجودك فرق"},
   {"time": 90.5, "type": "lyric", "text": "قلهم لأغلى بروحي وانك اجمل ما انخلق"},
   {"time": 96.85, "type": "lyric", "text": "لاجل هذا من الطبيعي اني ابكيك بأنين"},
   {"time": 103.61, "type": "lyric", "text": "عمركم شفتوا مفارق . ما كْسره خوف الحنين؟"},
-  {"time": 130.9, "type": "memory", "src": "./assets/memories/002.jpg", "caption": "يوم لا يُنسى"},
+  {"time": 130.9, "type": "memory", "src": "./assets/images/memory-2.webp", "caption": "يوم لا يُنسى"},
   {"time": 136.98, "type": "lyric", "text": "وش اقول و انت شايف"},
   {"time": 139.41, "type": "lyric", "text": "حالتي أصعب كثير"},
   {"time": 142.86, "type": "lyric", "text": "اتفقنا فـ المواجع واختلفنا بالمصير!"},
@@ -32,7 +32,7 @@ window.TIMELINE = [
   {"time": 168.81, "type": "lyric", "text": "ماتفرقنا مسافه واحنا روحين بجسد"},
   {"time": 175.61, "type": "lyric", "text": "وش اقول و انت شايف"},
   {"time": 178.98, "type": "lyric", "text": "حالتي أصعب كثير"},
-  {"time": 179.9, "type": "memory", "src": "./assets/memories/003.jpg", "caption": "لحظة غاب فيها الزمن"},
+  {"time": 179.9, "type": "memory", "src": "./assets/images/memory-3.webp", "caption": "لحظة غاب فيها الزمن"},
   {"time": 181.9, "type": "lyric", "text": "اتفقنا فـ المواجع واختلفنا بالمصير!"},
   {"time": 189.25, "type": "lyric", "text": "هاك قلبي ولا تحاتي"},
   {"time": 191.85, "type": "lyric", "text": "وعطني منك اي شي"},
@@ -41,6 +41,5 @@ window.TIMELINE = [
   {"time": 201.18, "type": "lyric", "text": "ضمني وبكذب واكذب"},
   {"time": 204.82, "type": "lyric", "text": "كذبة بيضاء ما تهم"},
   {"time": 207.72, "type": "lyric", "text": "خل نتخيل لقانا"},
-  {"time": 211.33, "type": "lyric", "text": "وراح اصدق وابتسم"},
-  {"time": 232.4, "type": "memory", "src": "./assets/memories/004.jpg", "caption": "إلى اللقاء القادم"}
+  {"time": 211.33, "type": "lyric", "text": "وراح اصدق وابتسم"}
 ];
