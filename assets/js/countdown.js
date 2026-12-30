@@ -30,13 +30,15 @@
     document.body.classList.add('is-2027');
     document.querySelector('.finale').innerHTML = '<strong>سنة سعيدة 2027</strong><span>كل عام وأنت بخير</span>';
     dispatchEvent(new Event('newyear'));
+    // انتقال تلقائي لصفحة الرسالة بعد لحظات من عرض التهنئة والألعاب النارية
+    setTimeout(() => { location.href = './letter.html'; }, 3500);
   }
 
   // انتظر تحميل scene.js حتى يستقبل حدث newyear
   document.addEventListener('DOMContentLoaded', update);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !done) update(); });
 
-  // زر Enter 2027: ينقل إلى صفحة التهنئة
+  // زر Enter 2027: انتقال يدوي لصفحة الرسالة (معاينة/اختبار)
   const cta = document.querySelector('.cta');
-  if (cta) cta.addEventListener('click', () => { location.href = './newyear.html'; });
+  if (cta) cta.addEventListener('click', () => { location.href = './letter.html'; });
 })();
