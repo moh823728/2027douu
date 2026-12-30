@@ -36,12 +36,26 @@
 <script src="./assets/letter.js"></script>
 <script>
   // ختم رمزي لطيف قبل الانتقال للصفحة السرية — بلا حماية حقيقية (استضافة ثابتة)
-  document.getElementById('whisper').addEventListener('click', e => {
+  const whisperBtn = document.getElementById('whisper');
+  whisperBtn.addEventListener('click', e => {
     e.preventDefault();
-    const b = e.currentTarget;
-    b.classList.add('stamp');
-    setTimeout(() => { location.href = b.href; }, 420);
+    whisperBtn.classList.add('stamp');
+    setTimeout(() => { location.href = whisperBtn.href; }, 420);
   });
+
+  // الزر مقفل حتى يقرأ الزائر الرسالة كاملة: يفتح عند بلوغ آخر سطر بالسكرول
+  // (أو مباشرة إن كان النص قصيراً لا يحتاج سكرول)
+  const msgEl = document.querySelector('.msg');
+  const unlock = () => {
+    if (msgEl.scrollHeight - msgEl.clientHeight - msgEl.scrollTop < 12) {
+      whisperBtn.classList.add('unlocked');
+      msgEl.removeEventListener('scroll', unlock);
+    }
+  };
+  msgEl.addEventListener('scroll', unlock, { passive: true });
+  // فحص مؤجل: في البداية card/msg غير مُقاسَين بعد (layout letter.js متأخر)
+  setTimeout(unlock, 1200);
+  setTimeout(unlock, 3000);
 </script>
 </body>
 </html>
