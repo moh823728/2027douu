@@ -99,6 +99,5 @@ audio.onplay = audio.onpause = audio.onended = audio.onseeked = sync;
 addEventListener("keydown", e => { if (/Arrow|Page|Home|End/.test(e.key)) userScrolledAt = Date.now(); });
 document.addEventListener("visibilitychange", sync);
 
-const preview = new URLSearchParams(location.search).get("t"); // للمعاينة: ?t=13
-if (preview !== null) { useSilent(); seek(+preview); play(); } else if (!window.TUNING) play();
+play(); // تشغيل تلقائي — بلا أدوات معاينة أو ضبط
 })();
