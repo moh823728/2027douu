@@ -41,3 +41,11 @@ h1{font-size:min(12cqw,8.5cqh);line-height:1.35}
 .open:focus-visible{outline:2px solid #f5dc8a;outline-offset:6px}
 .hint{position:fixed;z-index:1;left:0;right:0;top:calc(var(--ey) + var(--eh) + 26px);text-align:center;color:#f5dc8a;font-size:20px;pointer-events:none}
 .hint[hidden]{display:none}
+/* زر «همسة 2027» السري — ختم ذهبي خفيف أسفل التوقيع */
+.whisper{display:inline-block;margin-top:1.2cqh;margin-bottom:4cqh;padding:1cqh 3.2cqw;border:1px solid rgba(201,156,56,.55);border-radius:999px;
+  color:#7d5f16;font:400 min(3.4cqw,2.4cqh)/1.4 AM,serif;letter-spacing:.08em;text-decoration:none;
+  transition:border-color .3s,background .3s,transform .15s}
+.whisper:hover{border-color:#b9922f;background:rgba(201,156,56,.10)}
+.whisper:active{transform:scale(.95)}
+.whisper.stamp{border-color:#8a6a1f;background:rgba(201,156,56,.22);transform:scale(.92)}
+.whisper:focus-visible{outline:2px solid #b9922f;outline-offset:3px}
