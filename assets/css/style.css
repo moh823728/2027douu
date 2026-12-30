@@ -270,6 +270,16 @@ body.is-2027 .count { display: none; }
 }
 .cta:active { transform: scale(.98); }
 .cta:focus-visible { outline: 2px solid #fff6d5; outline-offset: 4px; }
+
+/* معطّل حتى انتهاء العداد — رمادي بدون لمعة */
+.cta:disabled {
+  background: linear-gradient(180deg, #b8b2a4, #8f897b 58%, #6f6a5e);
+  color: #d9d4c6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.cta:disabled::before { display: none; }
+.cta:disabled:hover { transform: none; }
 @media (hover: hover) {
   .cta:hover { transform: translateY(-2px); }
 }

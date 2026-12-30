@@ -29,6 +29,8 @@
     if (done) return; done = true;
     document.body.classList.add('is-2027');
     document.querySelector('.finale').innerHTML = '<strong>سنة سعيدة 2027</strong><span>كل عام وأنت بخير</span>';
+    const cta = document.querySelector('.cta');
+    if (cta) cta.disabled = false; // تفعيل الزر لحظة انتهاء العداد
     dispatchEvent(new Event('newyear')); // letter-link.js يعالج الاحتفال ثم الانتقال لصفحة الرسالة
   }
 
