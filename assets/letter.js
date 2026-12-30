@@ -78,9 +78,6 @@
   button.addEventListener('click', open);
   addEventListener('resize', refresh);
   refresh();
-  // فتح تلقائي بعد لحظة قصيرة لرؤية الظرف المغلق أولاً
-  // (مع reduced-motion: open() ينهي الحالة فوراً بدون أنيميشن)
-  setTimeout(open, reduce.matches ? 250 : 900);
-  // للمعاينة: letter.seek(ms) أو letter.open()
+  // الفتح يتطلب نقرة المستخدم على الظرف (أو letter.open() للمعاينة)
   window.letter = { open, seek(ms) { anims.forEach(a => { a.pause(); a.currentTime = ms; }); } };
 })();
