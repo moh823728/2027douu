@@ -37,7 +37,8 @@ const nodes = items.map(item => {
   return node;
 });
 
-const now = () => silent ? clock + accum + (since === null ? 0 : (performance.now() - since) / 1000) : audio.currentTime;
+const OFFSET = () => (window.TIMELINE_OFFSET_MS || 0) / 1000; // إزاحة عامة بالمللي ثانية
+const now = () => (silent ? clock + accum + (since === null ? 0 : (performance.now() - since) / 1000) : audio.currentTime) + OFFSET();
 const playing = () => silent ? since !== null : !audio.paused;
 
 // تنزل الصفحة بنعومة كل إطار حتى يصبح العنصر الحالي في منتصف الشاشة
@@ -76,12 +77,37 @@ function loop() {
   // تحديث واجهة التحكم
   toggleBtn.textContent = playing() ? "⏸" : "▶";
   if (!scrubbing) seekEl.value = Math.round(now() / dur() * 1000);
+  tunerUpdate();
   raf = playing() && !document.hidden ? requestAnimationFrame(loop) : 0;
 }
 function sync() {
   cancelAnimationFrame(raf);
   loop();
 }
+// ---- Sync Tuner: ?sync=1 يعرض الوقت الحالي والعنصر النشط وأزرار ضبط OFFSET ----
+const SYNC = new URLSearchParams(location.search).get("sync") === "1";
+const tuner = $("tuner");
+function tunerUpdate() {
+  if (!SYNC || !tuner || tuner.hidden) return;
+  $("t-time").textContent = audio.currentTime.toFixed(2) + "s";
+  const t = now();
+  let act = -1;
+  items.forEach((it, i) => { if (it.time <= t) act = i; });
+  const it = items[act];
+  $("t-item").textContent = act < 0 ? "—" : `${act + 1}/${items.length} ${it.type} @${it.time}s`;
+  $("t-off").textContent = "offset: " + (window.TIMELINE_OFFSET_MS || 0) + "ms";
+}
+if (SYNC && tuner) {
+  tuner.hidden = false;
+  [-100, -10, -1, 1, 10, 100].forEach(d => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = (d > 0 ? "+" : "") + d;
+    b.onclick = () => { window.TIMELINE_OFFSET_MS = (window.TIMELINE_OFFSET_MS || 0) + d; tunerUpdate(); };
+    tuner.append(b);
+  });
+  tunerUpdate();
+}
+
 const showControls = () => { controls.hidden = false; };
 const dur = () => { const d = audio.duration; return isFinite(d) && d > 0 ? d : (items.at(-1)?.time ?? 0) + 8; };
 
