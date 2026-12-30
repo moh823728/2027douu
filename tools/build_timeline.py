@@ -30,33 +30,47 @@ def duration() -> float:
     return float(r.stdout.strip())
 
 
+# كلمات «أوعدك» — عايض (ألبوم ثمان آلام 2018)
+LYRICS = [
+    "أوعدك ببقى أحبك حتى لو صبري خلص",
+    "ولو بعادك كان موجع نقسمه نص بنص",
+    "جدد جرحي بسؤالك بس حبيبي لا تخف",
+    "ما درى لو راح عمري برجع أعيدك سلف",
+    "علم اللي ما يعرفك إيش بوجودك فرق",
+    "قلهم لا غلا بروحي وإنك أجمل ما انخلق",
+    "لأجل هذا من الطبيعي إني أبكيك بأنين",
+    "عمركم شفتوا مفارق ما كسره خوف الحنين",
+    "وش أقول وإنت شايف حالتي أصعب كثير",
+    "اتفقنا فالمواجع واختلفنا بالمصير",
+    "رح تطمن مالي غيرك إنت حبك للأبد",
+    "ما تفرقنا مسافة وإحنا روحين بجسد",
+    "ضمني وبكذب وأكذب نقي تاريخ واسم",
+    "خل نتخيل لقانا وراح أصدق وأبتسم",
+    "هاك قلبي ولا تحاتي وعطني منك أي شي",
+    "خذ سنيني وذكرياتي واعتبرني فيك حي",
+]
+MEM_AFTER = {3: 1, 7: 2, 11: 3, 15: 4}  # بعد أي سطر تظهر ذكرى
+MEM_CAPTIONS = ["ذكرانا الأولى", "يوم لا يُنسى", "لحظة غاب فيها الزمن", "إلى اللقاء القادم"]
+
+
 def build_items(dur: float):
-    """هيكل أولي: مقدمة + مقاطع كل ~13ث + 4 ذكريات موزعة."""
-    items = []
-    lyric_texts = [
-        "هنا تبدأ حكايتنا", "والكلمات تمشي مع اللحن", "كل سطر يذكرنا بيوم",
-        "والصورة تحكي ما لا يوصف", "نغوص في الذكريات معاً", "والأغنية لا تتوقف",
-        "كل ذكرى لها وقتها", "ونحن نمشي نحو النهاية", "وهذا آخر ما نكتب",
-        "لكل عام وأنتم بخير",
-    ]
-    mem_times = [dur * f for f in (0.22, 0.42, 0.62, 0.82)]
-    mem_i = 0
-    t = 6.0
-    li = 0
-    while t < dur - 8:
-        if mem_i < len(mem_times) and t >= mem_times[mem_i]:
-            items.append({
-                "time": round(t, 1), "type": "memory",
-                "src": f"./assets/memories/{mem_i + 1:03d}.jpg",
-                "caption": f"ذكرى رقم {mem_i + 1}",
-            })
-            mem_i += 1
-            t += 5.0
-            continue
-        items.append({"time": round(t, 1), "type": "lyric",
-                      "text": lyric_texts[li % len(lyric_texts)]})
-        li += 1
-        t += 13.0
+    """يوزّع الكلمات على مدة الأغنية بنسبة طول كل سطر — توقيت تقريبي."""
+    start, end = 14.0, dur - 14.0
+    words = [len(l.split()) for l in LYRICS]
+    gaps = len(MEM_AFTER) * 7.5
+    window = (end - start) - gaps
+    total = sum(words)
+    items, t = [], start
+    for i, line in enumerate(LYRICS):
+        d = window * words[i] / total
+        items.append({"time": round(t, 1), "type": "lyric", "text": line})
+        t += d
+        if i in MEM_AFTER:
+            n = MEM_AFTER[i]
+            items.append({"time": round(t + 1.5, 1), "type": "memory",
+                          "src": f"./assets/memories/{n:03d}.jpg",
+                          "caption": MEM_CAPTIONS[n - 1]})
+            t += 7.5
     return items
 
 
