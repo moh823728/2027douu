@@ -55,7 +55,8 @@ MEM_CAPTIONS = ["ذكرانا الأولى", "يوم لا يُنسى", "لحظة
 
 def build_items(dur: float):
     """يوزّع الكلمات على مدة الأغنية بنسبة طول كل سطر — توقيت تقريبي."""
-    start, end = 14.0, dur - 14.0
+    # البداية 21.5ث: أول وادي طاقة مكتشف = دخول الغناء بعد المقدمة
+    start, end = 21.5, dur - 14.0
     words = [len(l.split()) for l in LYRICS]
     gaps = len(MEM_AFTER) * 7.5
     window = (end - start) - gaps

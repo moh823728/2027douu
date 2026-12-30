@@ -4,100 +4,100 @@
 window.TIMELINE_OFFSET_MS = 0;
 window.TIMELINE = [
   {
-    "time": 14.0,
+    "time": 21.5,
     "type": "lyric",
     "text": "أوعدك ببقى أحبك حتى لو صبري خلص"
   },
   {
-    "time": 26.6,
+    "time": 33.6,
     "type": "lyric",
     "text": "ولو بعادك كان موجع نقسمه نص بنص"
   },
   {
-    "time": 39.2,
+    "time": 45.7,
     "type": "lyric",
     "text": "جدد جرحي بسؤالك بس حبيبي لا تخف"
   },
   {
-    "time": 51.8,
+    "time": 57.8,
     "type": "lyric",
     "text": "ما درى لو راح عمري برجع أعيدك سلف"
   },
   {
-    "time": 67.7,
+    "time": 73.2,
     "type": "memory",
     "src": "./assets/memories/001.jpg",
     "caption": "ذكرانا الأولى"
   },
   {
-    "time": 73.7,
+    "time": 79.2,
     "type": "lyric",
     "text": "علم اللي ما يعرفك إيش بوجودك فرق"
   },
   {
-    "time": 86.3,
+    "time": 91.3,
     "type": "lyric",
     "text": "قلهم لا غلا بروحي وإنك أجمل ما انخلق"
   },
   {
-    "time": 100.7,
+    "time": 105.2,
     "type": "lyric",
     "text": "لأجل هذا من الطبيعي إني أبكيك بأنين"
   },
   {
-    "time": 113.3,
+    "time": 117.3,
     "type": "lyric",
     "text": "عمركم شفتوا مفارق ما كسره خوف الحنين"
   },
   {
-    "time": 127.4,
+    "time": 130.9,
     "type": "memory",
     "src": "./assets/memories/002.jpg",
     "caption": "يوم لا يُنسى"
   },
   {
-    "time": 133.4,
+    "time": 136.9,
     "type": "lyric",
     "text": "وش أقول وإنت شايف حالتي أصعب كثير"
   },
   {
-    "time": 146.0,
+    "time": 149.0,
     "type": "lyric",
     "text": "اتفقنا فالمواجع واختلفنا بالمصير"
   },
   {
-    "time": 153.2,
+    "time": 155.9,
     "type": "lyric",
     "text": "رح تطمن مالي غيرك إنت حبك للأبد"
   },
   {
-    "time": 165.8,
+    "time": 168.0,
     "type": "lyric",
     "text": "ما تفرقنا مسافة وإحنا روحين بجسد"
   },
   {
-    "time": 178.1,
+    "time": 179.9,
     "type": "memory",
     "src": "./assets/memories/003.jpg",
     "caption": "لحظة غاب فيها الزمن"
   },
   {
-    "time": 184.1,
+    "time": 185.9,
     "type": "lyric",
     "text": "ضمني وبكذب وأكذب نقي تاريخ واسم"
   },
   {
-    "time": 194.9,
+    "time": 196.3,
     "type": "lyric",
     "text": "خل نتخيل لقانا وراح أصدق وأبتسم"
   },
   {
-    "time": 205.7,
+    "time": 206.7,
     "type": "lyric",
     "text": "هاك قلبي ولا تحاتي وعطني منك أي شي"
   },
   {
-    "time": 220.1,
+    "time": 220.5,
     "type": "lyric",
     "text": "خذ سنيني وذكرياتي واعتبرني فيك حي"
   },
