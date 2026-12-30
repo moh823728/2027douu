@@ -22,7 +22,9 @@ body{background:radial-gradient(ellipse 80% 60% at 50% 48%,#13234f 0%,#09132b 48
 h1{font-size:min(12cqw,8.5cqh);line-height:1.35}
 .en{font:500 min(3.8cqw,2.6cqh) MR,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#7d5f16}
 .rule{width:18cqw;height:1px;background:#b9922f;margin:1.4cqh 0}
-.msg{font-size:min(5.8cqw,4cqh);line-height:1.9;max-width:24em}
+.msg{font-size:min(5.8cqw,4cqh);line-height:1.9;max-width:24em;flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c29c38 transparent;padding-inline-end:6px}
+.msg::-webkit-scrollbar{width:6px}
+.msg::-webkit-scrollbar-thumb{background:#c29c38;border-radius:3px}
 .sign{font-size:min(4.6cqw,3cqh);color:#7d5f16;margin-top:1.6cqh}
 .rig{position:fixed;inset:0;opacity:0}
 .glow,.halo{pointer-events:none;border-radius:50%;opacity:0;z-index:0}
