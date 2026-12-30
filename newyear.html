@@ -10,6 +10,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="./assets/css/style.css">
 <link rel="stylesheet" href="./assets/css/clouds.css">
+<style>
+  /* نسخة فاتحة — صفحة التهنئة بخلفية بيضاء */
+  body { background: #f7fafd; color: #1c2547; }
+  .sky-base { background:
+    radial-gradient(ellipse 45% 55% at 14% 22%, rgba(255, 214, 140, .35), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 96% 74%, rgba(150, 190, 255, .28), transparent 70%),
+    linear-gradient(180deg, #ffffff, #eef4fc 55%, #e2ecf7); }
+  #clouds { filter: brightness(.78) saturate(.85); opacity: .9; }
+  .moon { border: 1px solid rgba(190, 160, 90, .35);
+    box-shadow: 0 0 50px 14px rgba(245, 220, 138, .45), 0 0 130px 50px rgba(245, 220, 138, .2); }
+  h1 { background: linear-gradient(105deg, #8a6a1f 0%, #b48d2c 30%, #e9c96a 50%, #b48d2c 70%, #8a6a1f 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 10px rgba(180, 140, 50, .25)); }
+  header p { color: #8a6a1f; }
+  .finale strong { color: #8a6a1f; }
+</style>
 </head>
 <body>
   <div class="sky-base" aria-hidden="true"></div>
