@@ -1,6 +1,6 @@
-/* 2027 — حركة فتح الرسالة. تبدأ تلقائياً.
+/* 2027 — حركة فتح الرسالة. تبدأ بالضغط على الظرف (letter.open()).
    للتعديل: SPEED (أكبر = أسرع) أو أزمنة T بالمللي ثانية.
-   من الرابط: ?speed=0.25 للإبطاء ، ?motion=1 لتجاوز reduced-motion.
+   من الرابط: ?speed=0.25 للإبطاء.
    من Console: letter.replay() ، letter.pause() ، letter.play() ، letter.seek(3000) */
 (() => {
   'use strict';
@@ -17,13 +17,9 @@
   };
   const $ = s => document.querySelector(s);
   const params = new URLSearchParams(location.search);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const forced = params.get('motion') === '1';
   const rate = SPEED * (Number(params.get('speed')) || 1);
-  const playButton = $('.play'), card = $('.card');
-  let anims = [], m, optIn = false;
-
-  const calm = () => reduce.matches && !forced && !optIn;
+  const card = $('.card');
+  let anims = [], m;
 
   function layout() {
     const W = document.documentElement.clientWidth, H = innerHeight;
@@ -105,13 +101,20 @@
   const play = () => anims.forEach(a => a.play());
   const pause = () => anims.forEach(a => a.pause());
   const seek = ms => anims.forEach(a => { a.pause(); a.currentTime = ms; });
-  const replay = () => { card.setAttribute('aria-hidden', 'true'); seek(0); play(); };
+  const openBtn = $('.open'), hint = $('.hint');
+  let opened = false;
+  const replay = () => {
+    card.setAttribute('aria-hidden', 'true');
+    opened = true; openBtn.hidden = true; if (hint) hint.hidden = true;
+    seek(0); play();
+  };
 
-  function start() {
-    playButton.hidden = !(reduce.matches && !forced);
-    if (calm()) { finish(); return; }
+  // فتح بالضغط على الظرف: الصفحة تبدأ بظرف مغلق (موضع 1200ms = نهاية مرحلة الدخول)
+  function open() {
+    if (opened) return; opened = true;
+    openBtn.hidden = true; if (hint) hint.hidden = true;
     card.setAttribute('aria-hidden', 'false');
-    replay();
+    play(); // يكمل التسلسل من وضع المغلق: كسر الختم ← الغطاء ← الرسالة
   }
 
   // إعادة حساب المقاسات مع الحفاظ على موضع الحركة (شريط المتصفح في الهاتف يغير الارتفاع)
@@ -121,19 +124,13 @@
     layout(); build(); seek(t);
     if (running) play();
   });
-  playButton.addEventListener('click', () => { optIn = true; playButton.hidden = true; replay(); });
-  reduce.addEventListener('change', () => { optIn = false; start(); });
-  window.letter = { play, pause, replay, seek, finish, duration: T.total };
+  if (openBtn) openBtn.addEventListener('click', open);
+  window.letter = { open, play, pause, replay, seek, finish, duration: T.total };
 
-  // ابدأ بعد تحميل الصور والخطوط، وعندما تكون الصفحة ظاهرة
+  // ابدأ بعد تحميل الصور والخطوط: ثبّت الظرف في وضعه المغلق وانتظر النقرة
   const images = [...document.images].map(i => i.decode().catch(() => console.error('[letter] تعذر تحميل', i.src)));
   Promise.all([...images, document.fonts.ready]).then(() => {
     layout(); build();
-    if (!document.hidden) return start();
-    document.addEventListener('visibilitychange', function wait() {
-      if (document.hidden) return;
-      document.removeEventListener('visibilitychange', wait);
-      start();
-    });
+    seek(T.enter[1]);
   });
 })();
