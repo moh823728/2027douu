@@ -88,7 +88,8 @@ def main():
     out.write_text(
         "// وُلّد من LRC عبر tools/lrc_to_timeline.py — راجعه قبل الاستخدام.\n"
         "// الوقت بالثواني من بداية الأغنية. OFFSET: إزاحة عامة بالثواني (موجب = تأخير).\n"
-        f"window.OFFSET = {off};\n"
+        "// ملاحظة: --offset خُبز داخل الأزمنة مباشرة، لذا OFFSET=0 هنا.\n"
+        "window.OFFSET = 0;\n"
         "window.TIMELINE = [\n"
         + ",\n".join("  " + json.dumps(x, ensure_ascii=False) for x in items)
         + "\n];\n",
