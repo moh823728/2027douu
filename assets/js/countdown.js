@@ -26,7 +26,7 @@
   function finish() {
     if (done) return; done = true;
     document.body.classList.add('is-2027');
-    document.querySelector('.finale').innerHTML = '<strong>أهلاً بك</strong><span>لحظة سعيدة</span>';
+    document.querySelector('.finale').innerHTML = '<strong>احلى برنساس في 2027</strong><span>لحظة سعيدة</span>';
     const cta = document.querySelector('.cta');
     if (cta) cta.disabled = false; // تفعيل الزر لحظة انتهاء العداد
     dispatchEvent(new Event('newyear')); // letter-link.js يعالج الاحتفال ثم الانتقال لصفحة الرسالة
