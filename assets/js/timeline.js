@@ -41,5 +41,7 @@ window.TIMELINE = [
   {"time": 201.18, "type": "lyric", "text": "ضمني وبكذب واكذب"},
   {"time": 204.82, "type": "lyric", "text": "كذبة بيضاء ما تهم"},
   {"time": 207.72, "type": "lyric", "text": "خل نتخيل لقانا"},
-  {"time": 211.33, "type": "lyric", "text": "وراح اصدق وابتسم"}
+  {"time": 211.33, "type": "lyric", "text": "وراح اصدق وابتسم"},
+  {"time": 218.0, "type": "memory", "src": "./assets/images/memory-4.webp", "caption": "ذكريات ما تنتهي"},
+  {"time": 240.0, "type": "memory", "src": "./assets/images/memory-5.webp", "caption": "والباقي معاك"}
 ];
