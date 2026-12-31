@@ -20,6 +20,7 @@ window.TIMELINE = [
   {"time": 90.5, "type": "lyric", "text": "قلهم لأغلى بروحي وانك اجمل ما انخلق"},
   {"time": 96.85, "type": "lyric", "text": "لاجل هذا من الطبيعي اني ابكيك بأنين"},
   {"time": 103.61, "type": "lyric", "text": "عمركم شفتوا مفارق . ما كْسره خوف الحنين؟"},
+  {"time": 115.0, "type": "memory", "src": "./assets/images/memory-4.webp"},
   {"time": 130.9, "type": "memory", "src": "./assets/images/memory-2.webp"},
   {"time": 136.98, "type": "lyric", "text": "وش اقول و انت شايف"},
   {"time": 139.41, "type": "lyric", "text": "حالتي أصعب كثير"},
@@ -42,6 +43,5 @@ window.TIMELINE = [
   {"time": 204.82, "type": "lyric", "text": "كذبة بيضاء ما تهم"},
   {"time": 207.72, "type": "lyric", "text": "خل نتخيل لقانا"},
   {"time": 211.33, "type": "lyric", "text": "وراح اصدق وابتسم"},
-  {"time": 218.0, "type": "memory", "src": "./assets/images/memory-4.webp"},
   {"time": 240.0, "type": "memory", "src": "./assets/images/memory-5.webp"}
 ];
