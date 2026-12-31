@@ -1,8 +1,6 @@
 (() => {
-  const TARGET = Date.parse('2027-01-01T00:00:00+01:00');
-  const local = ['localhost', '127.0.0.1'].includes(location.hostname);
-  const preview = local && Number(new URLSearchParams(location.search).get('preview'));
-  const end = preview ? Date.now() + preview * 1000 : TARGET;
+  const DURATION = 14; // عد تنازلي ثابت 14 ثانية ثم الانتقال التلقائي
+  const end = Date.now() + DURATION * 1000;
   const cards = [...document.querySelectorAll('.card')];
   let timer = 0, done = false;
 
